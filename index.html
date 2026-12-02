@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio Andy</title>
+    <meta
+      name="description"
+      content="Étudiant passionné par le réseau, le développement web et le hardware."
+    />
+    <meta property="og:title" content="Portfolio | Andy" />
+    <meta
+      property="og:description"
+      content="Étudiant passionné par le réseau, le développement web et le hardware."
+    />
+    <meta name="theme-color" content="white" />
+    <link rel="icon" href="assets/favicon.ico" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>
+      /* Applique le thème avant l'affichage pour éviter le clignotement */
+      (function () {
+        try {
+          var mode = localStorage.getItem("portfolio-color-mode");
+          if (!mode) {
+            mode = window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+          }
+          if (mode === "dark") {
+            document.documentElement.classList.add("dark");
+            document.documentElement.style.colorScheme = "dark";
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="shell">
+      <!-- Navigation -->
+      <div class="nav-wrapper">
+        <nav class="nav" aria-label="Navigation principale">
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html" aria-current="page">Accueil</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="projects.html">Projets</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">À propos</a>
+            </li>
+          </ul>
+          <div class="nav-actions">
+            <button
+              class="theme-toggle"
+              type="button"
+              data-theme-toggle
+              aria-label="Passer en mode sombre"
+              aria-pressed="false"
+            >
+              <svg
+                class="icon-moon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+              <svg
+                class="icon-sun"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                />
+              </svg>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <main>
+        <!-- Titre / présentation -->
+        <section class="hero">
+          <div class="container hero-container">
+            <div class="hero-header">
+              <h1 class="hero-title" data-reveal="blur">Andy Lebrun</h1>
+              <p class="hero-description" data-reveal="blur">
+                Bienvenue sur mon portfolio ! Vous pourrez y retrouver mon parcours
+                scolaire, mes expériences et mes projets.
+              </p>
+              <div class="hero-footer">
+                <div class="hero-links">
+                  <div aria-hidden="true"></div>
+                  <div class="hero-links-row">
+                    <a
+                      class="social-link"
+                      href="https://www.linkedin.com/in/andy-lebrun-a97899209/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Andy sur Linkedin"
+                      data-reveal="blur"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037c-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85c3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.06 2.06 0 0 1-2.063-2.065a2.064 2.064 0 1 1 2.063 2.065m1.782 13.019H3.555V9h3.564zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"
+                        />
+                      </svg>
+                    </a>
+                    <a
+                      class="social-link"
+                      href="https://github.com/ndy-7410"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Andy sur GitHub"
+                      data-reveal="blur"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                        />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Bandeau d'images défilant -->
+            <div class="marquee" data-marquee aria-label="Galerie">
+              <div class="marquee-track">
+                <div class="marquee-strip">
+                  <div class="marquee-item">
+                    <img
+                      src="assets/img/hero/random-1.avif"
+                      alt="Image aléatoire 1"
+                      width="234"
+                      height="234"
+                    />
+                  </div>
+                  <div class="marquee-item">
+                    <img
+                      src="assets/img/hero/random-2.avif"
+                      alt="Image aléatoire 2"
+                      width="234"
+                      height="234"
+                    />
+                  </div>
+                  <div class="marquee-item">
+                    <img
+                      src="assets/img/hero/random-3.avif"
+                      alt="Image aléatoire 3"
+                      width="234"
+                      height="234"
+                    />
+                  </div>
+                  <div class="marquee-item">
+                    <img
+                      src="assets/img/hero/random-4.avif"
+                      alt="Image aléatoire 4"
+                      width="234"
+                      height="234"
+                    />
+                  </div>
+                  <div class="marquee-item">
+                    <img
+                      src="assets/img/hero/random-5.avif"
+                      alt="Image aléatoire 5"
+                      width="234"
+                      height="234"
+                    />
+                  </div>
+                  <div class="marquee-item">
+                    <img
+                      src="assets/img/hero/random-6.avif"
+                      alt="Image aléatoire 6"
+                      width="234"
+                      height="234"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- À propos + parcours -->
+        <section class="section container">
+          <div>
+            <h2 class="section-title">À propos de moi</h2>
+            <p class="section-lead">
+              Étudiant passionné par le réseau, le développement web et le
+              hardware. Je poursuis actuellement un Bac Pro CIEL (Cybersécurité,
+              Informatique, Réseaux et Électronique) au Lycée Professionnel
+              Saint Vincent de Paul. Mon objectif est d'acquérir de solides
+              compétences pour construire et sécuriser les infrastructures de
+              demain.
+            </p>
+          </div>
+
+          <div class="timeline-column">
+            <section class="timeline-section">
+              <h2 class="section-title">Parcours Professionnel</h2>
+              <div class="timeline-list">
+                  <div class="timeline-item" data-reveal>
+                    <div class="timeline-head">
+                      <p class="timeline-date">Juin 2026</p>
+                      <div class="timeline-separator"><span></span></div>
+                      <a
+                        class="timeline-link"
+                        href="https://www.soprasteria.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span class="timeline-role">Stagiaire</span>
+                        <span class="timeline-org org-sopra"><span>Sopra Steria</span></span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="timeline-item" data-reveal>
+                    <div class="timeline-head">
+                      <p class="timeline-date">Novembre 2025</p>
+                      <div class="timeline-separator"><span></span></div>
+                      <a
+                        class="timeline-link"
+                        href="https://www.soprasteria.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span class="timeline-role">Stagiaire</span>
+                        <span class="timeline-org org-sopra"><span>Sopra Steria</span></span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="timeline-item" data-reveal>
+                    <div class="timeline-head">
+                      <p class="timeline-date">Mai - Juin 2025</p>
+                      <div class="timeline-separator"><span></span></div>
+                      <a
+                        class="timeline-link"
+                        href="https://www.soprasteria.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span class="timeline-role">Stagiaire</span>
+                        <span class="timeline-org org-sopra"><span>Sopra Steria</span></span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="timeline-item" data-reveal>
+                    <div class="timeline-head">
+                      <p class="timeline-date">2024</p>
+                      <div class="timeline-separator"><span></span></div>
+                      <a
+                        class="timeline-link"
+                        href="https://www.smaje.fr/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span class="timeline-role">Stagiaire</span>
+                        <span class="timeline-org org-sMAJE"><span>S.M.A.J.E</span></span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+            </section>
+
+            <section class="timeline-section">
+              <h2 class="section-title">Parcours Scolaire</h2>
+              <div class="timeline-list">
+                  <div class="timeline-item" data-reveal>
+                    <div class="timeline-head">
+                      <p class="timeline-date">2024 - 2027</p>
+                      <div class="timeline-separator"><span></span></div>
+                      <a
+                        class="timeline-link"
+                        href="https://www.saint-vincent74.fr/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span class="timeline-role">Bac Pro CIEL</span>
+                        <span class="timeline-org org-saint-vincent"><span>L.P. Saint Vincent de Paul</span></span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="timeline-item" data-reveal>
+                    <div class="timeline-head">
+                      <p class="timeline-date">2020 - 2024</p>
+                      <div class="timeline-separator"><span></span></div>
+                      <a
+                        class="timeline-link"
+                        href="https://paullangevin-villelagrand.ent.auvergnerhonealpes.fr/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span class="timeline-role">Collège</span>
+                        <span class="timeline-org org-langevin"><span>Collège Paul Langevin</span></span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <!-- Pied de page -->
+      <footer class="footer" id="contact">
+        <div class="container footer-inner">
+          <div class="footer-social">
+            <a
+              href="https://www.linkedin.com/in/andy-lebrun-a97899209/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Andy sur Linkedin"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037c-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85c3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.06 2.06 0 0 1-2.063-2.065a2.064 2.064 0 1 1 2.063 2.065m1.782 13.019H3.555V9h3.564zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://github.com/ndy-7410"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Andy sur GitHub"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                />
+              </svg>
+            </a>
+          </div>
+          <div class="footer-copy">Fait par Andy avec Nuxt UI • © 2026</div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="assets/js/main.js"></script></body>
+</html>
